@@ -3,146 +3,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code Pulseaaaaaaaaaaaaaaaa | Impulsando negocios</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>CodePulse | Estudio de Ingeniería de Software</title>
+    <meta name="description" content="CodePulse desarrolla aplicaciones web, sistemas de gestión y arquitectura de datos a medida bajo la dirección directa de Robinson Andres Gonzalez Quintero, CEO y Full Stack Developer.">
+    <meta name="theme-color" content="#FFFFFF" id="themeColorMeta">
+    <meta property="og:title" content="CodePulse | Estudio de Ingeniería de Software">
+    <meta property="og:description" content="Software a medida, plataformas web cliente-servidor y bases de datos dirigidos por Robinson Andres Gonzalez Quintero.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" href="images/Logo-CodePulse.png">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('codepulse-theme');
+                var theme = saved === 'dark' ? 'dark' : 'light';
+                document.documentElement.dataset.theme = theme;
+                var meta = document.getElementById('themeColorMeta');
+                if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0D10' : '#FFFFFF');
+            } catch (e) {
+                document.documentElement.dataset.theme = 'light';
+            }
+        })();
+    </script>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bricolage-grotesque-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/schibsted-grotesk-latin.woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
-    <nav class="navbar">
-        <div class="nav-brand"><img src="/images/dev-icon.svg" alt="Code Pulse" class="nav-logo"></div>
-        <ul class="nav-links">
-            <li><a href="#home" class="nav-item active">Homeaaaa</a></li>
-            <li><a href="#about" class="nav-item">About</a></li>
-            <li><a href="#projects" class="nav-item">Projects</a></li>
-            <li><a href="#contact" class="nav-item">Contact</a></li>
-        </ul>
-    </nav>
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a href="#inicio" class="brand-link" aria-label="CodePulse, ir al inicio">
+                <span class="brand-logo-wrap">
+                    <img src="images/Logo-CodePulse.png" alt="" width="555" height="458" class="brand-logo" decoding="async">
+                </span>
+                <span class="brand-name" translate="no">CodePulse</span>
+            </a>
 
-    <section id="home" class="hero">
-        <img src="/images/dev-icon.svg" alt="Logo" class="hero-logo fade-in">
-        <h1 class="hero-title fade-in">Code <span class="gradient-text">Pulse</span></h1>
-        <p class="hero-subtitle fade-in">Impulsando negocios con tecnología.</p>
-    </section>
+            <div class="header-actions">
+                <nav class="site-nav" aria-label="Navegación principal">
+                    <ul class="nav-list">
+                        <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                        <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                        <li><a href="#fundador" class="nav-link">Fundador</a></li>
+                        <li><a href="#contacto" class="nav-link nav-cta">Solicitar propuesta</a></li>
+                    </ul>
+                </nav>
 
-    <section id="about">
-        <h2 class="section-title">Nuestra <span class="gradient-text">Esencia</span></h2>
-        <div class="about-box fade-in">
-            <div class="about-text">
-                <p>En <strong>Code Pulse</strong>, transformamos la complejidad en soluciones digitales elegantes. Somos un equipo especializado en crear el "latido" tecnológico para negocios y dar un paso grande al mundo moderno.</p>
-                <p>Nuestra misión es la excelencia técnica, garantizando productos escalables, seguros y con una experiencia de usuario que marca la diferencia en el mercado.</p>
-            </div>
-            <div style="background: var(--glass); padding: 30px; border-radius: 25px; border: 1px solid var(--glass-border);">
-                <h3 class="gradient-text" style="margin-bottom:15px;">¿Qué nos define?</h3>
-                <p style="color: var(--text-dim); font-size: 0.9rem;">+ Innovación constante<br>+ Arquitectura Limpia<br>+ Compromiso Total</p>
-            </div>
-        </div>
-    </section>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Cambiar a tema oscuro" title="Cambiar tema">
+                    <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
 
-    <section id="team">
-        <h2 class="section-title">El <span class="gradient-text">Equipo</span></h2>
-        <div class="team-grid">
-            <div class="team-card fade-in">
-                <img src="/images/foto-robinson.jpeg" alt="Robinson" class="profile-img">
-                <h4>Robinson A. Gonzalez</h4>
-                <p class="team-role">Full Stack Developer & CEO</p>
-                <div class="social-group">
-                    <a href="https://www.linkedin.com/in/andres-gonzalez444/" class="btn-social btn-linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    <a href="https://github.com/AndresGonzalezDev444" class="btn-social btn-github"><i class="fab fa-github"></i> GitHub</a>
-                    <a href="https://andresgonzalezdev.netlify.app/" class="btn-social btn-portfolio"><i class="fas fa-briefcase"></i> Portfolio</a>
-                </div>
-                <div class="tech-stack">
-                    <i class="devicon-html5-plain"></i>
-                    <i class="devicon-css3-plain"></i>
-                    <i class="devicon-javascript-plain"></i>
-                    <i class="devicon-react-original"></i>
-                    <i class="devicon-python-plain"></i>
-                    <i class="devicon-csharp-plain"></i>
-                    <i class="devicon-java-plain"></i>
-                    <i class="devicon-linux-plain"></i>
-                    <i class="devicon-mongodb-plain"></i>
-                    <i class="devicon-mysql-original"></i>
-                    <i class="devicon-postgresql-plain"></i>
-                </div>
-            </div>
-
-            <div class="team-card fade-in">
-                <img src="ruta/a/dev2.jpg" alt="Dev 2" class="profile-img">
-                <h4>Andrés F. Castaño</h4>
-                <p class="team-role">Backend Developer</p>
-                <div class="social-group">
-                    <a href="#" class="btn-social btn-linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                </div>
-                <div class="tech-stack">
-                    <i class="devicon-python-plain"></i>
-                    <i class="devicon-csharp-plain"></i>
-                    <i class="devicon-java-plain"></i>
-                    <i class="devicon-mongodb-plain"></i>
-                    <i class="devicon-mysql-original"></i>
-                    <i class="devicon-postgresql-plain"></i>
-                </div>
-            </div>
-
-            <div class="team-card fade-in">
-                <img src="ruta/a/dev3.jpg" alt="Dev 3" class="profile-img">
-                <h4>Jhoan S. Bustos</h4>
-                <p class="team-role">Backend Developer</p>
-                <div class="social-group">
-                    <a href="#" class="btn-social btn-linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                </div>
-                <div class="tech-stack">
-                    <i class="devicon-python-plain"></i>
-                    <i class="devicon-java-plain"></i>
-                    <i class="devicon-mongodb-plain"></i>
-                    <i class="devicon-mysql-original"></i>
-                    <i class="devicon-postgresql-plain"></i>
-                </div>
-            </div>
-
-            <div class="team-card fade-in">
-                <img src="ruta/a/dev4.jpg" alt="Dev 4" class="profile-img">
-                <h4>Juan C. Tonusco</h4>
-                <p class="team-role">Database Administrator</p>
-                <div class="social-group">
-                    <a href="#" class="btn-social btn-linkedin"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                </div>
-                <div class="tech-stack">
-                    <i class="devicon-python-plain"></i>
-                    <i class="devicon-java-plain"></i>
-                    <i class="devicon-mongodb-plain"></i>
-                    <i class="devicon-mysql-original"></i>
-                    <i class="devicon-postgresql-plain"></i>
-                    <i class="devicon-firebase-line"></i>
-                </div>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú de navegación">
+                    <span class="menu-line" aria-hidden="true"></span>
+                    <span class="menu-line" aria-hidden="true"></span>
+                </button>
             </div>
         </div>
-    </section>
 
-    <section id="projects">
-        <h2 class="section-title">Proyectos <span class="gradient-text">Destacados</span></h2>
-        <div class="projects-grid" id="projects-container"></div>
-    </section>
-
-    <section id="contact">
-        <h2 class="section-title">Hablemos de <span class="gradient-text">Negocios</span></h2>
-        <div class="contact-container fade-in">
-            <form class="contact-form">
-                <input type="text" placeholder="Tu Nombre" required>
-                <input type="email" placeholder="Tu Email" required>
-                <textarea rows="5" placeholder="¿Cómo podemos ayudarte?"></textarea>
-                <button type="submit" class="btn-submit">Enviar Propuesta</button>
-            </form>
+        <div class="mobile-nav" id="mobileNav" hidden>
+            <nav aria-label="Menú móvil" class="mobile-nav-inner">
+                <ul class="mobile-nav-list">
+                    <li><a href="#inicio" class="mobile-nav-link">Inicio</a></li>
+                    <li><a href="#servicios" class="mobile-nav-link">Servicios</a></li>
+                    <li><a href="#proyectos" class="mobile-nav-link">Proyectos</a></li>
+                    <li><a href="#fundador" class="mobile-nav-link">Fundador</a></li>
+                    <li><a href="#contacto" class="mobile-nav-link mobile-nav-cta">Solicitar propuesta</a></li>
+                </ul>
+                <div class="mobile-nav-footer">
+                    <a href="https://andresgonzalezdev.me" target="_blank" rel="noopener noreferrer" class="mobile-ext-link">
+                        <span translate="no">andresgonzalezdev.me</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+                    </a>
+                </div>
+            </nav>
         </div>
-    </section>
+    </header>
 
-    <div id="projectModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <div id="modal-body"></div>
+    <main id="contenido-principal">
+        <section id="inicio" class="hero" aria-labelledby="hero-heading">
+            <div class="hero-media" aria-hidden="true">
+                <video
+                    id="heroVideo"
+                    class="hero-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    poster="assets/media/video-poster.jpg"
+                    tabindex="-1">
+                    <source src="videos/video_fondo.mp4" type="video/mp4">
+                </video>
+                <div class="hero-scrim"></div>
+            </div>
+
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <h1 id="hero-heading" class="hero-title hero-enter hero-enter-1">Software a medida diseñado para operar sin fricción</h1>
+                    <p class="hero-lead hero-enter hero-enter-2">
+                        En <strong translate="no">CodePulse</strong> convertimos procesos complejos en plataformas web, sistemas administrativos y bases de datos rápidas y seguras, bajo dirección técnica directa de Robinson Andres Gonzalez Quintero.
+                    </p>
+                    <div class="hero-actions hero-enter hero-enter-3">
+                        <a href="#contacto" class="btn btn-light">Solicitar propuesta</a>
+                        <a href="#proyectos" class="btn btn-outline-light">Explorar proyectos</a>
+                    </div>
+                </div>
+
+                <div class="hero-bar hero-enter hero-enter-4">
+                    <ul class="hero-facts" aria-label="Capacidades principales">
+                        <li>Desarrollo Full Stack</li>
+                        <li>Sistemas de Gestión y POS</li>
+                        <li>Bases de Datos SQL y NoSQL</li>
+                    </ul>
+                    <button type="button" class="video-toggle" id="videoToggle" aria-pressed="false" aria-label="Pausar video de fondo">
+                        <span class="video-toggle-icon" id="videoToggleIcon" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2.5" width="3.5" height="11" rx="0.75"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="0.75"/></svg>
+                        </span>
+                        <span id="videoToggleText">Pausar video</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="section section-light" aria-labelledby="services-heading">
+            <div class="container split-layout">
+                <div class="split-aside">
+                    <h2 id="services-heading" class="section-title">Ingeniería directa, de la base de datos a la interfaz</h2>
+                    <p class="section-intro">
+                        Cada proyecto se construye sin intermediarios ni plantillas improvisadas. Priorizamos arquitectura limpia, velocidad real de respuesta y una experiencia clara para quienes operan el sistema cada día.
+                    </p>
+                    <div class="aside-action">
+                        <a href="#fundador" class="text-link">
+                            <span>Conocer al fundador y su stack</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ledger-list">
+                    <article class="ledger-row">
+                        <div class="ledger-meta">
+                            <span class="pastel-tag">Web y Cliente-Servidor</span>
+                        </div>
+                        <div class="ledger-body">
+                            <h3 class="ledger-title">Aplicaciones web a medida</h3>
+                            <p class="ledger-desc">Interfaces responsivas conectadas a servidores sólidos, con autenticación por roles, consumo eficiente de datos y mantenimiento ordenado.</p>
+                            <p class="ledger-stack" translate="no">HTML5 · CSS3 · JavaScript · React · Java</p>
+                        </div>
+                    </article>
+
+                    <article class="ledger-row">
+                        <div class="ledger-meta">
+                            <span class="pastel-tag">Operación y POS</span>
+                        </div>
+                        <div class="ledger-body">
+                            <h3 class="ledger-title">Software de gestión empresarial</h3>
+                            <p class="ledger-desc">Herramientas de escritorio y web diseñadas para flujos de caja, pedidos, inventario y control administrativo con métricas al instante.</p>
+                            <p class="ledger-stack" translate="no">Java · C# · Python · Linux</p>
+                        </div>
+                    </article>
+
+                    <article class="ledger-row">
+                        <div class="ledger-meta">
+                            <span class="pastel-tag">Datos y Rendimiento</span>
+                        </div>
+                        <div class="ledger-body">
+                            <h3 class="ledger-title">Arquitectura de bases de datos</h3>
+                            <p class="ledger-desc">Modelado relacional y documental pensado para preservar la integridad de la información, acelerar consultas y escalar con seguridad.</p>
+                            <p class="ledger-stack" translate="no">PostgreSQL · MySQL · MongoDB</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="section section-surface" aria-labelledby="projects-heading">
+            <div class="container">
+                <div class="section-header-row">
+                    <h2 id="projects-heading" class="section-title">Proyectos implementados</h2>
+                    <p class="section-subtitle">Sistemas reales desarrollados y validados en operación comercial y arquitectura web.</p>
+                </div>
+
+                <div class="projects-grid" id="projects-container"></div>
+            </div>
+        </section>
+
+        <section id="fundador" class="section section-light" aria-labelledby="founder-heading">
+            <div class="container founder-layout">
+                <div class="founder-media">
+                    <img
+                        src="images/foto-robinson.jpeg"
+                        alt="Retrato ilustrado de Robinson Andres Gonzalez Quintero, CEO y desarrollador Full Stack de CodePulse"
+                        width="896"
+                        height="1195"
+                        loading="lazy"
+                        class="founder-photo">
+                </div>
+
+                <div class="founder-details">
+                    <span class="pastel-tag">CEO &amp; Full Stack Developer</span>
+                    <h2 id="founder-heading" class="section-title founder-name">Robinson Andres Gonzalez Quintero</h2>
+                    <p class="founder-bio">
+                        Fundador y líder técnico de <strong translate="no">CodePulse</strong>. Diseño y programo soluciones completas de extremo a extremo, uniendo interfaces limpias, lógica de servidor robusta y bases de datos confiables para impulsar negocios al entorno digital moderno.
+                    </p>
+
+                    <div class="founder-links" aria-label="Enlaces profesionales del fundador">
+                        <a href="https://andresgonzalezdev.me" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+                            <span>Visitar <span translate="no">andresgonzalezdev.me</span></span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/andres-gonzalez444/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+                            <span>LinkedIn</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+                        </a>
+                        <a href="https://github.com/AndresGonzalezDev444" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+                            <span>GitHub</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="stack-panel">
+                        <h3 class="stack-heading">Tecnologías que utilizo</h3>
+                        <ul class="stack-list" translate="no">
+                            <li class="stack-item">HTML5</li>
+                            <li class="stack-item">CSS3</li>
+                            <li class="stack-item">JavaScript</li>
+                            <li class="stack-item">React</li>
+                            <li class="stack-item">Python</li>
+                            <li class="stack-item">C#</li>
+                            <li class="stack-item">Java</li>
+                            <li class="stack-item">Linux</li>
+                            <li class="stack-item">MongoDB</li>
+                            <li class="stack-item">MySQL</li>
+                            <li class="stack-item">PostgreSQL</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="section section-surface" aria-labelledby="contact-heading">
+            <div class="container contact-layout">
+                <div class="contact-info">
+                    <h2 id="contact-heading" class="section-title">Hablemos de tu proyecto</h2>
+                    <p class="section-intro">
+                        Describe el sistema o plataforma que necesita tu negocio. Recibirás una propuesta técnica directa, con alcance claro y tecnologías adecuadas.
+                    </p>
+
+                    <div class="direct-channels">
+                        <h3 class="channels-heading">Canales directos</h3>
+                        <ul class="channels-list">
+                            <li>
+                                <a href="https://andresgonzalezdev.me" target="_blank" rel="noopener noreferrer" class="channel-link">
+                                    <span>Portafolio personal: <strong translate="no">andresgonzalezdev.me</strong></span>
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/in/andres-gonzalez444/" target="_blank" rel="noopener noreferrer" class="channel-link">
+                                    <span>LinkedIn: Robinson Andres Gonzalez</span>
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/AndresGonzalezDev444" target="_blank" rel="noopener noreferrer" class="channel-link">
+                                    <span>GitHub: <span translate="no">@AndresGonzalezDev444</span></span>
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="contact-panel">
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-field">
+                            <label for="contact-name" class="field-label">Nombre completo</label>
+                            <input
+                                type="text"
+                                id="contact-name"
+                                name="name"
+                                autocomplete="name"
+                                placeholder="Ej. Laura Martínez"
+                                required>
+                            <p class="field-error" id="error-name" aria-live="polite"></p>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="contact-email" class="field-label">Correo electrónico</label>
+                            <input
+                                type="email"
+                                id="contact-email"
+                                name="email"
+                                autocomplete="email"
+                                spellcheck="false"
+                                placeholder="correo@empresa.com"
+                                required>
+                            <p class="field-error" id="error-email" aria-live="polite"></p>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="contact-type" class="field-label">Tipo de solución</label>
+                            <select id="contact-type" name="type">
+                                <option value="Aplicación Web a medida">Aplicación Web a medida</option>
+                                <option value="Software de Gestión / POS">Software de Gestión / POS</option>
+                                <option value="Arquitectura y Base de Datos">Arquitectura y Base de Datos</option>
+                                <option value="Consultoría Full Stack">Consultoría Full Stack</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="contact-message" class="field-label">Detalles del proyecto</label>
+                            <textarea
+                                id="contact-message"
+                                name="message"
+                                rows="4"
+                                placeholder="Objetivos principales, usuarios estimados o sistema que necesitas mejorar…"
+                                required></textarea>
+                            <p class="field-error" id="error-message" aria-live="polite"></p>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark btn-full">Preparar propuesta</button>
+
+                        <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#inicio" class="brand-link">
+                    <span class="brand-logo-wrap">
+                        <img src="images/Logo-CodePulse.png" alt="Logotipo de CodePulse" width="555" height="458" class="brand-logo" loading="lazy">
+                    </span>
+                    <span class="brand-name" translate="no">CodePulse</span>
+                </a>
+                <p class="footer-tagline">Impulsando negocios con tecnología.</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Navegación del pie de página">
+                <a href="#servicios">Servicios</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#fundador">Fundador</a>
+                <a href="#contacto">Contacto</a>
+                <a href="https://andresgonzalezdev.me" target="_blank" rel="noopener noreferrer" translate="no">andresgonzalezdev.me</a>
+            </nav>
+
+            <p class="footer-legal">© <span id="currentYear">2026</span> <span translate="no">CodePulse</span> · Robinson Andres Gonzalez Quintero</p>
         </div>
-    </div>
-<script src="/js/script.js"></script>
+    </footer>
+
+    <dialog id="projectDialog" class="project-dialog" aria-labelledby="dialogTitle">
+        <div class="dialog-shell">
+            <div class="dialog-header">
+                <div class="dialog-heading-group">
+                    <span class="pastel-tag" id="dialogCategory"></span>
+                    <h2 id="dialogTitle" class="dialog-title"></h2>
+                </div>
+                <button type="button" class="dialog-close" id="dialogClose" aria-label="Cerrar detalle del proyecto">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg>
+                </button>
+            </div>
+
+            <div class="dialog-body" id="dialogBody"></div>
+        </div>
+    </dialog>
+
+    <script src="js/script.js"></script>
 </body>
 </html>

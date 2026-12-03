@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T17:40:00Z",
+  "title": "Design System: CodePulse",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Blanco Galería",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": ["#111317", "#2A2F38", "#4E5460", "#838B99", "#C2C8D2", "#E2E5EB", "#F6F7F9", "#FFFFFF"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Alabastro Técnico",
+        "canonical": "oklch(97.5% 0.003 255)",
+        "tonalRamp": ["#111317", "#2A2F38", "#4E5460", "#838B99", "#C2C8D2", "#E2E5EB", "#F6F7F9", "#FFFFFF"]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Tinta Carbón",
+        "canonical": "oklch(18.5% 0.008 260)",
+        "tonalRamp": ["#0D0F12", "#111317", "#2A2F38", "#4E5460", "#838B99", "#C2C8D2", "#E2E5EB", "#F6F7F9"]
+      },
+      "pastel": {
+        "role": "secondary",
+        "displayName": "Pizarra Pastel Sólido",
+        "canonical": "oklch(93.8% 0.015 245)",
+        "tonalRamp": ["#1B2D42", "#2C425E", "#486588", "#7492B5", "#A4BED8", "#C4D3E3", "#D7E3F0", "#E4ECF4"]
+      },
+      "pastel-ink": {
+        "role": "secondary",
+        "displayName": "Tinta Pizarra Profunda",
+        "canonical": "oklch(29.5% 0.042 250)",
+        "tonalRamp": ["#111D2B", "#1B2D42", "#2C425E", "#486588", "#7492B5", "#A4BED8", "#C4D3E3", "#E4ECF4"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Hero", "purpose": "Titular principal H1 sobre el video en bucle." },
+      "headline": { "displayName": "Section Headline", "purpose": "Títulos H2 de cada sección editorial." },
+      "title": { "displayName": "Card & Row Title", "purpose": "Títulos H3 de proyectos y capacidades." },
+      "body": { "displayName": "Body Copy", "purpose": "Párrafos descriptivos acotados a 60ch." },
+      "label": { "displayName": "Technical Mono", "purpose": "Etiquetas de stack, chips y contadores tabulares." }
+    },
+    "shadows": [
+      {
+        "name": "dialog-elevation",
+        "value": "0 24px 64px rgba(17, 19, 23, 0.22)",
+        "purpose": "Elevación única para el diálogo modal nativo abierto."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Curva exponencial de desaceleración para entradas, botones, scroll bidireccional y modal."
+      },
+      {
+        "name": "duration-fast",
+        "value": "160ms",
+        "purpose": "Transiciones táctiles de botones, enlaces e iconos."
+      },
+      {
+        "name": "duration-base",
+        "value": "240ms",
+        "purpose": "Apertura del diálogo y transición de tarjetas."
+      },
+      {
+        "name": "duration-scroll",
+        "value": "520ms",
+        "purpose": "Desplazamiento direccional limpio al scrollear hacia abajo y hacia arriba."
+      }
+    ],
+    "breakpoints": [
+      { "name": "desktop-split", "value": "960px" },
+      { "name": "mobile-nav", "value": "820px" },
+      { "name": "compact", "value": "560px" },
+      { "name": "narrow", "value": "360px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal sólida en blanco y negro con respuesta física al clic.",
+      "html": "<button type=\"button\" class=\"ds-btn-dark\">Solicitar propuesta</button>",
+      "css": ".ds-btn-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 12px 22px; border-radius: 6px; border: 1px solid transparent; background: var(--color-ink, #111317); color: var(--color-ink-inverse, #FFFFFF); font-weight: 600; font-size: 0.9375rem; cursor: pointer; transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-dark:hover { background: #2A2F38; } .ds-btn-dark:active { transform: scale(0.97); } .ds-btn-dark:focus-visible { outline: 2px solid #111317; outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Acción secundaria con borde de contraste 3:1 sobre fondo blanco.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">Ver caso y capturas</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 12px 22px; border-radius: 6px; border: 1px solid var(--color-border-input, #838B99); background: var(--color-canvas, #FFFFFF); color: var(--color-ink, #111317); font-weight: 600; font-size: 0.9375rem; cursor: pointer; transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-outline:hover { background: #F6F7F9; border-color: #111317; } .ds-btn-outline:active { transform: scale(0.97); } .ds-btn-outline:focus-visible { outline: 2px solid #111317; outline-offset: 3px; }"
+    },
+    {
+      "name": "Pastel Role Tag",
+      "kind": "chip",
+      "refersTo": "pastel-tag",
+      "description": "Etiqueta única en pastel sólido azul pizarra con tinta profunda.",
+      "html": "<span class=\"ds-pastel-tag\">CEO &amp; Full Stack Developer</span>",
+      "css": ".ds-pastel-tag { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 6px; background: var(--color-pastel, #E4ECF4); color: var(--color-pastel-ink, #1B2D42); font-family: monospace; font-size: 0.78125rem; font-weight: 500; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "description": "Campo de formulario accesible con borde 3:1 y tamaño de 16px.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-email\">Correo electrónico</label><input id=\"ds-email\" class=\"ds-input\" type=\"email\" placeholder=\"correo@empresa.com\"></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-label { font-size: 0.9375rem; font-weight: 600; color: #111317; } .ds-input { padding: 12px 14px; font-size: 1rem; border-radius: 6px; border: 1px solid #838B99; background: #FFFFFF; color: #111317; } .ds-input:focus-visible { outline: 2px solid #111317; outline-offset: 2px; border-color: #111317; }"
+    },
+    {
+      "name": "Project Case Card",
+      "kind": "card",
+      "description": "Tarjeta plana de proyecto con borde fino de 1px y respuesta táctil sin sombra.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-pastel-tag\">Web · Cliente-Servidor</span><h3 class=\"ds-card-title\">Consultex</h3><p class=\"ds-card-desc\">Aplicación web con interacción cliente-servidor y análisis en tiempo real.</p></article>",
+      "css": ".ds-card { padding: 24px; border-radius: 10px; border: 1px solid #E2E5EB; background: #FFFFFF; transition: border-color 240ms cubic-bezier(0.23, 1, 0.32, 1), transform 240ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-card:hover { border-color: #111317; transform: translateY(-2px); } .ds-card-title { margin: 12px 0 6px; font-size: 1.375rem; font-weight: 700; color: #111317; } .ds-card-desc { margin: 0; color: #4E5460; line-height: 1.6; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Monográfico Arquitectónico de Ingeniería",
+    "overview": "CodePulse adopta una estética monocroma editorial y arquitectónica que reemplaza los degradados neón genéricos por planos limpios de papel blanco, carbón mate y un único pastel azul pizarra sólido derivado directamente del logotipo oficial.",
+    "keyCharacteristics": [
+      "Cero degradados CSS en toda la interfaz.",
+      "Contraste neto entre escenario oscuro del hero y cuerpo blanco/alabastro.",
+      "Un único acento pastel sólido (#E4ECF4) reservado para etiquetas y estados de confirmación.",
+      "Tipografía autohospedada en WOFF2 para renderizado consistente sin saltos visuales."
+    ],
+    "rules": [
+      { "name": "The Zero-Gradient Rule", "body": "Ningún elemento de texto, fondo, botón o borde utiliza gradientes ni sombras luminosas de color.", "section": "colors" },
+      { "name": "The Pastel-Ink Rule", "body": "Todo texto dentro de una etiqueta o superficie pastel (#E4ECF4) debe usar tinta pizarra profunda (#1B2D42), nunca gris neutro.", "section": "colors" },
+      { "name": "The Direct-Heading Rule", "body": "Los encabezados h1 y h2 hablan por sí solos sin etiquetas eyebrow o numeración decorativa encima.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Las tarjetas de proyectos, paneles de contacto y listas de capacidades no llevan sombra en reposo ni en hover.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do mantener los colores estrictamente en blanco (#FFFFFF), carbón (#111317), alabastro (#F6F7F9) y el pastel sólido único (#E4ECF4 con tinta #1B2D42).",
+      "Do abrir todos los enlaces externos en una pestaña nueva con target=\"_blank\" rel=\"noopener noreferrer\".",
+      "Do usar el logotipo oficial images/Logo-CodePulse.png únicamente sobre fondos claros."
+    ],
+    "donts": [
+      "Don't añadir gradientes lineales o radiales, sombras de brillo neón o texto con degradado.",
+      "Don't introducir tarjetas anidadas, etiquetas eyebrow sobre los títulos o tipografías genéricas.",
+      "Don't ocultar secciones bajo opacity: 0 dependiente de scroll ni eliminar la reproducción automática en bucle de videos/video_fondo.mp4."
+    ]
+  }
+}
